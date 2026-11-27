@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>International Service Registry (ISR) | Fictional Simulation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="container header-content">
+      <div class="logo">ISR <span>International Service Registry</span></div>
+      <div class="simulation-badge">FICTIONAL SIMULATION</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Landing -->
+    <section id="landing-view" class="view active">
+      <div class="hero">
+        <h1>International Service Registry</h1>
+        <p>A unified fictional portal for simulated international service registration. Select your country of interest to begin the provisional candidacy process.</p>
+        <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 2rem;">This is an entertainment simulation only. Not affiliated with any real government or military organization.</p>
+        <button id="register-btn" class="btn">Register Now</button>
+      </div>
+    </section>
+
+    <!-- Country Selection -->
+    <section id="country-view" class="view">
+      <h2 style="text-align: center; margin-bottom: 0.5rem; color: var(--gold);">Select Registration Country</h2>
+      <p style="text-align: center; color: var(--text-muted); margin-bottom: 2rem;">Choose a country to proceed with the fictional registration pathway.</p>
+      <div id="country-grid" class="country-grid"></div>
+    </section>
+
+    <!-- Registration Form -->
+    <section id="form-view" class="view">
+      <div class="form-container">
+        <h2 style="text-align: center; margin-bottom: 0.5rem; color: var(--gold);">Candidate Registration</h2>
+        <p id="selected-country-name" style="text-align: center; font-weight: 600; margin-bottom: 0.25rem;"></p>
+        <p id="selected-agency" style="text-align: center; color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;"></p>
+        
+        <form id="reg-form">
+          <div class="form-group">
+            <label for="nickname">Candidate Nickname</label>
+            <input type="text" id="nickname" placeholder="Enter a fictional nickname" required maxlength="40">
+          </div>
+          <div class="form-group">
+            <label for="age-bracket">Age Bracket</label>
+            <select id="age-bracket" required>
+              <option value="">Select age bracket</option>
+              <option value="18-24">18–24</option>
+              <option value="25-34">25–34</option>
+              <option value="35-44">35–44</option>
+              <option value="45+">45+</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="region">Region / Area</label>
+            <input type="text" id="region" placeholder="e.g. Northern District, Coastal Zone" required maxlength="60">
+          </div>
+          <div class="form-group">
+            <label for="experience">Prior Experience Level</label>
+            <select id="experience" required>
+              <option value="">Select experience</option>
+              <option value="None">None</option>
+              <option value="Basic Training Simulation">Basic Training Simulation</option>
+              <option value="Intermediate Operations">Intermediate Operations</option>
+              <option value="Advanced Specialist">Advanced Specialist</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="service-area">Preferred Service Area</label>
+            <select id="service-area" required>
+              <option value="">Select preferred service area</option>
+            </select>
+          </div>
+          <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+            <button type="button" id="back-to-countries" class="btn btn-secondary" style="flex: 1;">Back</button>
+            <button type="submit" class="btn" style="flex: 2;">Submit Application</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Processing -->
+    <section id="processing-view" class="view">
+      <div class="processing">
+        <h2 style="color: var(--gold);">Processing Registration</h2>
+        <p style="color: var(--text-muted); margin: 1rem 0;">Please wait while the simulation desk reviews your candidacy...</p>
+        <div class="progress-bar">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <ul id="stages-list" class="stages"></ul>
+      </div>
+    </section>
+
+    <!-- Result -->
+    <section id="result-view" class="view">
+      <div class="result-card">
+        <div class="sim-label">SIMULATION</div>
+        <h2>Provisional Acceptance</h2>
+        <p style="color: var(--text-muted); margin-bottom: 1rem;">Your fictional registration has been processed.</p>
+        
+        <div class="ref-number" id="ref-number"></div>
+        
+        <div style="text-align: left; margin: 1.5rem 0; background: var(--navy); padding: 1.5rem; border-radius: 8px;">
+          <p><strong>Nickname:</strong> <span id="result-nickname"></span></p>
+          <p><strong>Country:</strong> <span id="result-country"></span></p>
+          <p><strong>Agency:</strong> <span id="result-agency"></span></p>
+          <p><strong>Pathway:</strong> <span id="result-pathway"></span></p>
+          <p><strong>Provisional Grade:</strong> <span id="result-grade"></span></p>
+          <p><strong>Preferred Service Area:</strong> <span id="result-service"></span></p>
+        </div>
+        
+        <p id="result-confirmation" style="margin: 1rem 0; font-style: italic;"></p>
+        <p><strong>Next Step:</strong> <span id="result-next"></span></p>
+        
+        <button id="restart-btn" class="btn" style="margin-top: 2rem;">Register Another</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>This website is a <strong>fictional simulation</strong> created for entertainment and prank purposes only. It is not affiliated with, endorsed by, or connected to any real government, military, or recruitment organization. No personal information is collected, stored, or transmitted. All details, agencies, and processes are entirely fictional.</p>
+      <p style="margin-top: 0.5rem;">International Service Registry (ISR) · Simulation Portal · <a href="https://github.com/PopcornParty/international-service-registry" target="_blank">Source</a></p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
